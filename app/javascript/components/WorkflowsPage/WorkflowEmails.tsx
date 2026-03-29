@@ -585,10 +585,11 @@ const EmailPreview = ({
   });
   const selfRef = React.useRef<HTMLDivElement>(null);
   const emailFiles = useFiles((files) => files.filter(({ email_id }) => email_id === email.id));
-
+  
+// Only scroll into view when editing begins, not on every re-render
   React.useEffect(() => {
     if (isEditing) setTimeout(() => selfRef.current?.scrollIntoView({ behavior: "smooth" }), 500);
-  });
+  }, [isEditing]);
 
   return (
     <section className="flex flex-col gap-4" ref={selfRef}>
